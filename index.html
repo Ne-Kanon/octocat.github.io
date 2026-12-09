@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>NEK GEAR — Периферія для твого рівня</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0d0e10;--panel:#15171b;--panel2:#1b1e23;--line:#292d34;--text:#f4f5f7;--muted:#969da8;--accent:#b7f36b;--accent2:#d5ff9d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(13,14,16,.88);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff10}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font-size:23px;font-weight:800;letter-spacing:-1.2px}.logo span{color:var(--accent)}.navlinks{display:flex;gap:28px}.navlinks a{color:#c5c9d0;text-decoration:none;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--accent)}.navright{display:flex;align-items:center;gap:12px}.cartbtn,.menuBtn{border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;padding:11px 15px;font-weight:700}.cartbtn b{color:var(--accent);margin-left:5px}.menuBtn{display:none}
+.hero{padding:65px 0 50px}.heroBox{min-height:430px;border:1px solid #ffffff12;border-radius:28px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 78% 45%,#3d5030 0%,#20291d 23%,transparent 52%),linear-gradient(115deg,#1a1c20,#111316 65%);display:flex;align-items:center;padding:60px}.heroBox:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #b7f36b30;border-radius:50%;right:9%;top:1%;box-shadow:0 0 0 35px #b7f36b08,0 0 0 75px #b7f36b06}.heroText{position:relative;z-index:1;max-width:550px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1.04;letter-spacing:-3px;margin:17px 0}.hero p{color:#b3bac3;line-height:1.7;max-width:440px;font-size:15px}.primary{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#11150c;text-decoration:none;border:0;border-radius:12px;padding:15px 20px;font-weight:800;margin-top:17px;transition:.2s}.primary:hover{background:var(--accent2);transform:translateY(-2px)}.heroVisual{position:absolute;right:9%;z-index:1;width:360px;height:280px;display:grid;place-items:center}.heroVisual img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 25px 35px #0009)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 75px}.trustItem{border:1px solid var(--line);background:var(--panel);border-radius:15px;padding:18px 20px;display:flex;gap:13px;align-items:center}.trustIcon{font-size:22px}.trustItem strong{display:block;font-size:13px}.trustItem small{color:var(--muted);font-size:11px}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px;gap:20px}.sectionHead h2{font-size:30px;letter-spacing:-1.2px;margin:8px 0 0}.sectionHead p{color:var(--muted);font-size:13px;margin:0}
+.catalog{padding-bottom:85px}.toolbar{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;color:#b8bec7;padding:9px 14px;border-radius:10px;font-size:12px;font-weight:700}.filter.active,.filter:hover{background:var(--accent);color:#111;border-color:var(--accent)}.search{background:var(--panel);border:1px solid var(--line);color:white;border-radius:10px;padding:11px 14px;width:230px;outline:none}.search:focus{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.22s;position:relative}.product:hover{transform:translateY(-5px);border-color:#64794b}.productPic{height:190px;background:radial-gradient(circle at 50% 45%,#343b30,#1b1e22 68%);display:grid;place-items:center;position:relative;overflow:hidden}.productPic img{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 15px 15px #0008);transition:.25s}.product:hover .productPic img{transform:scale(1.06)}.tag{position:absolute;top:12px;left:12px;background:#b7f36b;color:#111;padding:5px 8px;border-radius:6px;font-size:9px;font-weight:800;text-transform:uppercase}.productInfo{padding:16px}.category{color:var(--accent);font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800}.product h3{font-size:14px;margin:7px 0 5px}.desc{font-size:11px;color:var(--muted);min-height:32px;line-height:1.5}.productBottom{display:flex;align-items:center;justify-content:space-between;margin-top:15px}.price{font-weight:800;font-size:17px}.add{border:0;background:#292f25;color:var(--accent);border-radius:9px;width:36px;height:36px;font-size:22px}.add:hover{background:var(--accent);color:#111}.empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:50px}
+.promo{margin-bottom:85px;border-radius:22px;background:linear-gradient(110deg,#b7f36b,#d5ff9d);color:#12160e;padding:35px 40px;display:flex;justify-content:space-between;align-items:center;gap:20px}.promo h2{font-size:27px;letter-spacing:-1px;margin:0 0 6px}.promo p{margin:0;font-size:13px;opacity:.75}.promo a{background:#151a11;color:white;text-decoration:none;padding:13px 17px;border-radius:10px;font-weight:800;font-size:12px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}
+.overlay{position:fixed;inset:0;background:#0009;z-index:20;opacity:0;pointer-events:none;transition:.2s}.overlay.open{opacity:1;pointer-events:auto}.drawer{position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:#141619;border-left:1px solid var(--line);z-index:21;padding:25px;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}.drawerHead{display:flex;justify-content:space-between;align-items:center}.drawer h2{font-size:22px}.close{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:9px;padding:8px 12px}.cartItems{overflow:auto;flex:1;margin:15px 0}.cartRow{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}.cartRow small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{background:var(--panel2);border:0;color:white;border-radius:6px;width:24px;height:24px}.total{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;font-weight:800}.checkout{width:100%;justify-content:center}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--accent);color:#111;padding:12px 18px;border-radius:10px;font-weight:800;font-size:12px;opacity:0;transition:.2s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.heroVisual{right:2%;width:280px;opacity:.65}.heroText{max-width:500px}.heroBox{padding:45px}.navlinks{gap:15px}}
+@media(max-width:620px){.wrap{width:min(100% - 28px,1180px)}.nav{height:65px}.navlinks{display:none}.menuBtn{display:block}.hero{padding:25px 0 35px}.heroBox{min-height:490px;padding:30px 24px;align-items:flex-start}.heroText{padding-top:5px}.hero h1{font-size:44px;letter-spacing:-2px}.heroVisual{width:240px;height:190px;right:5%;bottom:10px;top:auto;opacity:.9}.trust{grid-template-columns:1fr;margin-bottom:55px;gap:9px}.trustItem{padding:13px 16px}.sectionHead{align-items:start;flex-direction:column}.sectionHead h2{font-size:26px}.toolbar{align-items:stretch}.search{width:100%}.grid{gap:10px}.productPic{height:145px}.productInfo{padding:12px}.product h3{font-size:12px}.desc{font-size:10px}.price{font-size:15px}.promo{padding:25px;align-items:flex-start;flex-direction:column}.promo h2{font-size:23px}.foot{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">NEK<span>GEAR.</span></div>
+  <nav class="navlinks"><a href="#catalog">Каталог</a><a href="#benefits">Переваги</a><a href="#about">Про магазин</a></nav>
+  <div class="navright"><button class="cartbtn" id="openCart">Кошик <b id="cartCount">0</b></button><button class="menuBtn" onclick="document.querySelector('.catalog').scrollIntoView()">☰</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="heroBox">
+ <div class="heroText"><div class="eyebrow">GEAR UP. PLAY BETTER.</div><h1>Твій сетап.<br><span style="color:var(--accent)">Твій рівень.</span></h1><p>Периферія, яка відчувається з першого кліку. Обирай мишки, клавіатури, навушники та аксесуари для свого ідеального робочого місця.</p><a class="primary" href="#catalog">Переглянути каталог <span>↗</span></a></div>
+ <div class="heroVisual"><img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=900&q=85" alt="Ігрова периферія"></div>
+</div></div></section>
+<section class="wrap trust" id="benefits">
+ <div class="trustItem"><span class="trustIcon">✦</span><div><strong>Перевірена периферія</strong><small>Добірка для гри та роботи</small></div></div>
+ <div class="trustItem"><span class="trustIcon">⚡</span><div><strong>Швидке оформлення</strong><small>Зручний кошик без зайвого</small></div></div>
+ <div class="trustItem"><span class="trustIcon">◈</span><div><strong>Стильний сетап</strong><small>Технології та дизайн в одному</small></div></div>
+</section>
+<section class="wrap catalog" id="catalog">
+ <div class="sectionHead"><div><div class="eyebrow">ЗНАЙДИ СВОЄ</div><h2>Популярна периферія</h2></div><p>Підбери спорядження під свій стиль</p></div>
+ <div class="toolbar"><div class="filters" id="filters">
+  <button class="filter active" data-cat="all">Усе</button><button class="filter" data-cat="Мишки">Мишки</button><button class="filter" data-cat="Клавіатури">Клавіатури</button><button class="filter" data-cat="Навушники">Навушники</button><button class="filter" data-cat="Килимки">Килимки</button>
+ </div><input class="search" id="search" placeholder="⌕  Пошук товарів..."></div>
+ <div class="grid" id="products"></div>
+</section>
+<section class="wrap promo" id="about"><div><h2>Збери сетап, який надихає.</h2><p>Знайди свою наступну улюблену річ у NEK GEAR.</p></div><a href="#catalog">Обрати периферію →</a></section>
+</main>
+<footer><div class="wrap foot"><div><strong>NEKGEAR.</strong> — Периферія для твого рівня.</div><div>Демо-магазин · 2026 · Усі ціни та товари умовні</div></div></footer>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer"><div class="drawerHead"><h2>Твій кошик</h2><button class="close" id="closeCart">✕</button></div><div class="cartItems" id="cartItems"></div><div class="total"><span>Разом</span><span id="total">0 ₴</span></div><button class="primary checkout" id="checkout">Оформити замовлення</button></aside>
+<div class="toast" id="toast">Додано до кошика</div>
+<script>
+const products=[
+{id:1,name:"VXE R1 SE+",cat:"Мишки",price:899,desc:"Легка бездротова мишка для точного контролю",tag:"Хіт",img:"https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=85"},
+{id:2,name:"Pro Wireless X",cat:"Мишки",price:1499,desc:"Швидкий сенсор та мінімалістичний корпус",tag:"Новинка",img:"https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=700&q=85"},
+{id:3,name:"Mech 75 RGB",cat:"Клавіатури",price:2299,desc:"Механічна клавіатура з компактним форматом",tag:"Хіт",img:"https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=700&q=85"},
+{id:4,name:"KeyPro 60",cat:"Клавіатури",price:1799,desc:"Лаконічна 60% клавіатура для чистого сетапу",tag:"",img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=85"},
+{id:5,name:"Cloud Audio",cat:"Навушники",price:1899,desc:"Комфортна посадка та чистий звук",tag:"",img:"https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=85"},
+{id:6,name:"Studio H7",cat:"Навушники",price:2599,desc:"Закрита конструкція для занурення у гру",tag:"Новинка",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85"},
+{id:7,name:"Deskmat XL",cat:"Килимки",price:549,desc:"Великий килимок із гладкою поверхнею",tag:"",img:"https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?auto=format&fit=crop&w=700&q=85"},
+{id:8,name:"Control Pad",cat:"Килимки",price:699,desc:"Контрольоване ковзання та надійна основа",tag:"",img:"https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=700&q=85"}
+];
+let category="all",cart={};
+const money=n=>n.toLocaleString("uk-UA")+" ₴";
+function renderProducts(){
+ const term=document.getElementById("search").value.toLowerCase();
+ const shown=products.filter(p=>(category==="all"||p.cat===category)&&(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(term));
+ document.getElementById("products").innerHTML=shown.length?shown.map(p=>`<article class="product"><div class="productPic">${p.tag?`<span class="tag">${p.tag}</span>`:""}<img src="${p.img}" alt="${p.name}" loading="lazy"></div><div class="productInfo"><div class="category">${p.cat}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="productBottom"><span class="price">${money(p.price)}</span><button class="add" aria-label="Додати ${p.name}" onclick="addToCart(${p.id})">+</button></div></div></article>`).join(""):'<div class="empty">Нічого не знайдено. Спробуй інший запит.</div>';
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();showToast();}
+function renderCart(){
+ const entries=Object.entries(cart);
+ document.getElementById("cartCount").textContent=entries.reduce((s,[,q])=>s+q,0);
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return `<div class="cartRow"><div><strong>${p.name}</strong><small>${money(p.price)} · ${p.cat}</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button><b>${q}</b><button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):'<p style="color:var(--muted);text-align:center;margin-top:50px">Кошик поки порожній</p>';
+ document.getElementById("total").textContent=money(entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0));
+}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
+function showToast(){const t=document.getElementById("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1400)}
+function toggleCart(open){document.getElementById("drawer").classList.toggle("open",open);document.getElementById("overlay").classList.toggle("open",open)}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
+document.getElementById("search").addEventListener("input",renderProducts);
+document.getElementById("openCart").onclick=()=>toggleCart(true);
+document.getElementById("closeCart").onclick=()=>toggleCart(false);
+document.getElementById("overlay").onclick=()=>toggleCart(false);
+document.getElementById("checkout").onclick=()=>{if(!Object.keys(cart).length){alert("Спочатку додай товари до кошика.");return}alert("Це демонстраційний магазин: оформлення замовлення поки не підключене.");};
+renderProducts();renderCart();
+</script>
+</body>
+</html>
